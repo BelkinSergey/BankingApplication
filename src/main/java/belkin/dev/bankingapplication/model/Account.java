@@ -1,51 +1,54 @@
 package belkin.dev.bankingapplication.model;
 
+import jakarta.persistence.*;
+
 import java.util.Objects;
 
+@Entity
+@Table(name = "accounts")
 public class Account {
-    private final int id;
-    private final int userId;
-    private int moneyAmount;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
-    public Account(int id, int userId, int moneyAmount) {
-        this.id = id;
-        this.userId = userId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @Column(name = "money_amount", nullable = false)
+    private Double moneyAmount;
+
+
+    public Account(User user, Double moneyAmount) {
+        this.user = user;
         this.moneyAmount = moneyAmount;
+    }
+
+    public Account() {
     }
 
     public int getId() {
         return id;
     }
 
-    public int getUserId() {
-        return userId;
+    public void setId(Integer id) {
+        this.id = id;
     }
 
-    public int getMoneyAmount() {
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Double getMoneyAmount() {
         return moneyAmount;
     }
 
-    public void setMoneyAmount(int moneyAmount) {
+    public void setMoneyAmount(Double moneyAmount) {
         this.moneyAmount = moneyAmount;
-    }
-
-    public void deposit(int amount) {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Сумма пополнения счета должна быть положительной: " + amount);
-        }
-        this.moneyAmount += amount;
-    }
-
-    public void withdraw(int amount) {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Недостаточно средств. доступно: " + moneyAmount + ", запрошено: " + amount);
-        }
-        this.moneyAmount -= amount;
-    }
-
-    @Override
-    public String toString() {
-        return "Account[id=" + id + ", userId=" + userId + ", moneyAmount=" + moneyAmount + "]";
     }
 
 
@@ -61,4 +64,14 @@ public class Account {
     public int hashCode() {
         return Objects.hash(id);
     }
+
+
+    @Override
+    public String toString() {
+        return "Account[id=" + id +
+                ", userId=" + (user != null ? user.getId() : "null") +
+                ", moneyAmount=" + moneyAmount + "]";
+    }
 }
+
+

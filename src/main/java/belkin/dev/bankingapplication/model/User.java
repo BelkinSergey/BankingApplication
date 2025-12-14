@@ -1,21 +1,31 @@
 package belkin.dev.bankingapplication.model;
 
+import jakarta.persistence.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+@Entity
+@Table(name = "users")
 public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
-    private final int id;
+    @Column(name = "login", unique = true, nullable = false, updatable = false)
+    private String login;
 
-    private final String login;
-
+    @OneToMany(mappedBy = "user", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Account> accountList;
 
-    public User(int id, String login, List<Account> accountList) {
-        this.id = id;
+    public User(String login) {
         this.login = login;
-        this.accountList = accountList != null ? accountList : new ArrayList<>();
+        this.accountList = new ArrayList<>();
+    }
+
+    public User() {
+        this.accountList = new ArrayList<>();
     }
 
     public int getId() {
@@ -24,6 +34,14 @@ public class User {
 
     public String getLogin() {
         return login;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public void setLogin(String login) {
+        this.login = login;
     }
 
     public List<Account> getAccountList() {

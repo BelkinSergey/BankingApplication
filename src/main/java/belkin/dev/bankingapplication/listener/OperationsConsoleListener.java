@@ -46,7 +46,6 @@ public class OperationsConsoleListener implements Runnable {
                     continue;
                 }
 
-                // Обрабатываем команду
                 processCommand(input);
 
             } catch (Exception e) {
@@ -78,7 +77,6 @@ public class OperationsConsoleListener implements Runnable {
                 return;
             }
 
-            // Выполняем команду
             System.out.println("Выполняется операция: " + operationType);
             command.execute();
 

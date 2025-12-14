@@ -1,5 +1,6 @@
 package belkin.dev.bankingapplication.command;
 
+import belkin.dev.bankingapplication.model.Account;
 import belkin.dev.bankingapplication.service.AccountService;
 import org.springframework.stereotype.Component;
 
@@ -28,6 +29,8 @@ public class DepositAccountCommand implements OperationCommand {
                 System.out.println("Ошибка: Сумма пополнения должна быть положительной");
                 return;
             }
+            Account account = accountService.findAccountById(accountId).orElseThrow(() ->
+                    new IllegalArgumentException("Аккаунт с id:" + accountId + "не найден"));
             accountService.deposit(accountId, amount);
             System.out.println("Сумма " + amount + " пополнена на счет ID: " + accountId);
 
