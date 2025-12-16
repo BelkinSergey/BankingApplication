@@ -29,14 +29,12 @@ public class CreateAccountCommand implements OperationCommand {
             User user = userService.findUserById(userId)
                     .orElseThrow(() -> new IllegalArgumentException("Пользователь с ID " + userId + " не найден"));
 
-            Account account = accountService.createAccount(userId);
+            Account account = accountService.createAccount(user);
             user.addAccount(account);
             System.out.println("Новый счет создан с ID: " + account.getId() + " для пользователя: " + user.getLogin());
 
         } catch (NumberFormatException e) {
             System.out.println("Ошибка: Введите корректный числовой ID");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Ошибка создания счета: " + e.getMessage());
         } catch (Exception e) {
             System.out.println("Неожиданная ошибка: " + e.getMessage());
             e.printStackTrace();

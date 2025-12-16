@@ -1,7 +1,6 @@
 package belkin.dev.bankingapplication.command;
 
 import belkin.dev.bankingapplication.model.Account;
-import belkin.dev.bankingapplication.model.User;
 import belkin.dev.bankingapplication.service.AccountService;
 import belkin.dev.bankingapplication.service.UserService;
 import org.springframework.stereotype.Component;
@@ -27,11 +26,9 @@ public class CloseAccountCommand implements OperationCommand {
             int accountId = Integer.parseInt(scanner.nextLine().trim());
 
             Account account = accountService.closeAccount(accountId);
-            int userId = account.getUserId();
-            User user = userService.findUserById(userId)
-                    .orElseThrow(() -> new IllegalArgumentException("Пользователь с ID " + userId + " не найден"));
-            user.getAccountList().remove(account);
+
             System.out.println("Счет с ID " + accountId + " успешно закрыт");
+            System.out.println("Остаток средств переведен на другой счет пользователя");
 
         } catch (NumberFormatException e) {
             System.out.println("Ошибка: Введите корректный числовой ID");
@@ -48,4 +45,3 @@ public class CloseAccountCommand implements OperationCommand {
         return ConsoleOperationType.ACCOUNT_CLOSE;
     }
 }
-

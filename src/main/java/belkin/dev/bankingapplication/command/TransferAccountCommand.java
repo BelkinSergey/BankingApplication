@@ -25,7 +25,7 @@ public class TransferAccountCommand implements OperationCommand {
             int toAccountId = Integer.parseInt(scanner.nextLine().trim());
 
             System.out.println("Введите сумму для перевода:");
-            int amount = Integer.parseInt(scanner.nextLine().trim());
+            Double amount = Double.parseDouble(scanner.nextLine().trim());
 
             if (amount <= 0) {
                 System.out.println("Ошибка: Сумма перевода должна быть положительной");

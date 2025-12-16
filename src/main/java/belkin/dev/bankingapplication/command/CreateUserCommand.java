@@ -18,21 +18,22 @@ public class CreateUserCommand implements OperationCommand {
 
     @Override
     public void execute() {
-        try {
-            System.out.println("Введите логин для нового пользователя");
-            String login = scanner.nextLine().trim();
 
-            if (login.isEmpty()) {
-                System.out.println("Ошибка: логин не может быть пустым!");
-                return;
-            }
+        System.out.println("Введите логин для нового пользователя");
+        String login = scanner.nextLine().trim();
+
+        if (login.isEmpty()) {
+            System.out.println("Ошибка: логин не может быть пустым!");
+            return;
+        }
+
+        try {
             User user = userService.createUser(login);
             System.out.println(" Пользователь создан! " + user);
         } catch (IllegalArgumentException e) {
             System.out.println("Ошибка создания пользователя: " + e.getMessage());
-        } catch (Exception e) {
-            System.out.println("Ошибка: " + e.getMessage());
-            e.printStackTrace();
+        } catch (org.hibernate.exception.ConstraintViolationException e) {
+            System.out.println("Пользователь с логином '" + login + "' уже существует.");
         }
     }
 

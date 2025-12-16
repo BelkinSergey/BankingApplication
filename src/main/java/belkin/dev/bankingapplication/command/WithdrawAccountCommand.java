@@ -22,7 +22,7 @@ public class WithdrawAccountCommand implements OperationCommand {
             int accountId = Integer.parseInt(scanner.nextLine().trim());
 
             System.out.println("Введите сумму для снятия:");
-            int amount = Integer.parseInt(scanner.nextLine().trim());
+            Double amount = Double.parseDouble(scanner.nextLine().trim());
 
             if (amount <= 0) {
                 System.out.println("Ошибка: Сумма снятия должна быть положительной");

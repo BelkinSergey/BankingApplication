@@ -5,16 +5,16 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class AccountProperties {
-    private final int defaultAmount;
+    private final Double defaultAmount;
     private final double transferCommission;
 
-    public AccountProperties(@Value("${account.default-amount:100}") int defaultAmount,
+    public AccountProperties(@Value("${account.default-amount:100}") Double defaultAmount,
                              @Value("${account.transfer-commission:0.02}") double transferCommission) {
         this.defaultAmount = defaultAmount;
         this.transferCommission = transferCommission;
     }
 
-    public int getDefaultAmount() {
+    public Double getDefaultAmount() {
         return defaultAmount;
     }
 
